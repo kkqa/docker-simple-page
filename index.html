@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+      color: #1a202c;
+      padding: 16px;
+    }
+
+    .login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      padding: 32px 28px;
+    }
+
+    .login-card h1 {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .login-card .subtitle {
+      font-size: 0.9rem;
+      color: #4a5568;
+      margin-bottom: 24px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #2d3748;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    input[type="email"],
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #2c5282;
+      box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.2);
+    }
+
+    input[aria-invalid="true"] {
+      border-color: #c53030;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2c5282;
+      padding: 4px 6px;
+    }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: #c53030;
+      margin-top: 4px;
+      min-height: 1em;
+    }
+
+    .form-alert {
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .form-alert.error {
+      background: #fff5f5;
+      border: 1px solid #feb2b2;
+      color: #c53030;
+    }
+
+    .form-alert.success {
+      background: #f0fff4;
+      border: 1px solid #9ae6b4;
+      color: #276749;
+    }
+
+    .form-alert.visible { display: block; }
+
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #2d3748;
+    }
+
+    .remember input {
+      width: 16px;
+      height: 16px;
+      accent-color: #2c5282;
+    }
+
+    a { color: #2c5282; }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: #2c5282;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .login-btn:hover:not(:disabled) { background: #2a4365; }
+
+    .login-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .signup-row {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #4a5568;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="login-card" aria-labelledby="login-title">
+    <h1 id="login-title">Sign in</h1>
+    <p class="subtitle">Welcome back — enter your credentials to continue.</p>
+
+    <div id="form-alert" class="form-alert" role="alert" aria-live="polite"></div>
+
+    <form id="login-form" method="post" action="/login" novalidate>
+      <div class="field">
+        <label for="username">Email or username</label>
+        <input
+          type="email"
+          id="username"
+          name="username"
+          placeholder="you@example.com"
+          autocomplete="username"
+          required
+        />
+        <div class="field-error" id="username-error"></div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Your password"
+            autocomplete="current-password"
+            minlength="6"
+            required
+          />
+          <button type="button" class="toggle-password" id="toggle-password" aria-label="Show password">Show</button>
+        </div>
+        <div class="field-error" id="password-error"></div>
+      </div>
+
+      <div class="options-row">
+        <label class="remember" for="remember-me">
+          <input type="checkbox" id="remember-me" name="remember" value="true" />
+          Remember me
+        </label>
+        <a href="/forgot-password" rel="noopener">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-btn" id="login-btn">Sign in</button>
+    </form>
+
+    <p class="signup-row">
+      Don't have an account? <a href="/signup" rel="noopener">Sign up</a>
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('login-form');
+      const usernameInput = document.getElementById('username');
+      const passwordInput = document.getElementById('password');
+      const usernameError = document.getElementById('username-error');
+      const passwordError = document.getElementById('password-error');
+      const formAlert = document.getElementById('form-alert');
+      const loginBtn = document.getElementById('login-btn');
+      const toggleBtn = document.getElementById('toggle-password');
+
+      function setFieldError(input, errorEl, message) {
+        errorEl.textContent = message;
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          input.setAttribute('aria-describedby', errorEl.id);
+        } else {
+          input.removeAttribute('aria-invalid');
+        }
+      }
+
+      function showFormAlert(type, message) {
+        formAlert.className = 'form-alert ' + type + ' visible';
+        formAlert.textContent = message;
+      }
+
+      function hideFormAlert() {
+        formAlert.className = 'form-alert';
+        formAlert.textContent = '';
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        toggleBtn.textContent = isHidden ? 'Hide' : 'Show';
+        toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        hideFormAlert();
+
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value;
+        let valid = true;
+
+        if (!username) {
+          setFieldError(usernameInput, usernameError, 'Email or username is required.');
+          valid = false;
+        } else if (usernameInput.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)) {
+          setFieldError(usernameInput, usernameError, 'Enter a valid email address.');
+          valid = false;
+        } else {
+          setFieldError(usernameInput, usernameError, '');
+        }
+
+        if (!password) {
+          setFieldError(passwordInput, passwordError, 'Password is required.');
+          valid = false;
+        } else if (password.length < 6) {
+          setFieldError(passwordInput, passwordError, 'Password must be at least 6 characters.');
+          valid = false;
+        } else {
+          setFieldError(passwordInput, passwordError, '');
+        }
+
+        if (!valid) {
+          const firstInvalid = form.querySelector('[aria-invalid="true"]');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'Signing in…';
+
+        // Placeholder: replace with a real POST to your login endpoint, e.g.
+        // fetch('/login', { method: 'POST', credentials: 'same-origin', ... }).
+        setTimeout(function () {
+          loginBtn.disabled = false;
+          loginBtn.textContent = 'Sign in';
+          // Demo: simulate a failed login. On a real backend, handle the
+          // JSON response here — success → redirect; failure → show alert.
+          showFormAlert('error', 'Invalid email or password.');
+          formAlert.focus && formAlert.focus();
+          passwordInput.value = '';
+          passwordInput.focus();
+        }, 800);
+      });
+    })();
+  </script>
+</body>
+</html>
